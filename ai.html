@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Disney Trivia Game</title>
+
+    <style>
+        body {
+            font-family: 'Trebuchet MS', Arial, sans-serif;
+            background: linear-gradient(135deg, #cfe8ff, #fff0f5);
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(90deg, #4a6fa5, #ff7eb3);
+            color: white;
+            padding: 25px;
+            border-radius: 0 0 20px 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* NAV */
+        .nav-bar {
+            background-color: white;
+            padding: 12px;
+            margin: 15px auto;
+            border-radius: 12px;
+            display: inline-block;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .nav-bar a {
+            margin: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            color: #4a6fa5;
+        }
+
+        .nav-bar a:hover {
+            color: #ff7eb3;
+        }
+
+        /* GAME BOX */
+        .game-container {
+            background: white;
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        #question {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 12px;
+            background-color: #f1f1f1;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.02);
+            background-color: #e8e8e8;
+        }
+
+        .correct {
+            background-color: #4caf50 !important;
+            color: white;
+        }
+
+        .wrong {
+            background-color: #f44336 !important;
+            color: white;
+        }
+
+        .play-again {
+            background: linear-gradient(90deg, #4a6fa5, #ff7eb3);
+            color: white;
+            font-weight: bold;
+        }
+
+        #score {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>🎡 Disney Trivia Game</h1>
+</div>
+
+<nav class="nav-bar">
+    <a href="index.html">Home</a>
+    <a href="resume.html">Resume</a>
+    <a href="fromScratch.html">Disneyland</a>
+    <a href="ai.html">Game</a>
+</nav>
+
+<div class="game-container">
+
+    <p id="question">Loading...</p>
+
+    <div id="answers"></div>
+
+    <p id="score">Score: 0</p>
+
+    <button onclick="nextQuestion()">Next Question</button>
+    <button class="play-again" onclick="restartGame()">Play Again 🔁</button>
+
+</div>
+
+<script>
+    const questions = [
+        {
+            question: "What is Mickey Mouse's dog?",
+            answers: ["Goofy", "Pluto", "Max", "Bolt"],
+            correct: 1
+        },
+        {
+            question: "Which movie has Elsa?",
+            answers: ["Tangled", "Frozen", "Moana", "Cinderella"],
+            correct: 1
+        },
+        {
+            question: "Who is Simba's father?",
+            answers: ["Scar", "Mufasa", "Timon", "Zazu"],
+            correct: 1
+        }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function loadQuestion() {
+        let q = questions[current];
+
+        document.getElementById("question").innerText = q.question;
+
+        let answersDiv = document.getElementById("answers");
+        answersDiv.innerHTML = "";
+
+        q.answers.forEach((answer, index) => {
+            let btn = document.createElement("button");
+            btn.innerText = answer;
+
+            btn.onclick = function () {
+                if (index === q.correct) {
+                    btn.classList.add("correct");
+                    score++;
+                } else {
+                    btn.classList.add("wrong");
+                }
+
+                document.getElementById("score").innerText = "Score: " + score;
+            };
+
+            answersDiv.appendChild(btn);
+        });
+    }
+
+    function nextQuestion() {
+        current++;
+
+        if (current >= questions.length) {
+            document.getElementById("question").innerText =
+                "Game Over! 🎉 Final Score: " + score;
+
+            document.getElementById("answers").innerHTML = "";
+            return;
+        }
+
+        loadQuestion();
+    }
+
+    function restartGame() {
+        current = 0;
+        score = 0;
+        document.getElementById("score").innerText = "Score: 0";
+        loadQuestion();
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
